@@ -1,0 +1,152 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%  see documentation for information about  %%%%%%%%%%
+%%%%%%%%%%%  the options (11pt, defaultstyle, etc.)   %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%  http://www.Colorado.EDU/ITS/docs/latex/ThesisClass/  %%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%	\documentclass[defaultstyle]{thesis}
+%	\documentclass[typewriterstyle]{thesis}
+% 	\documentclass[modernstyle]{thesis}
+	\documentclass[modernstyle,12pt]{thesis}
+
+% 	\documentclass[modernstyle,11pt]{thesis}
+% 	\documentclass[defaultstyle,12pt]{thesis}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%    load any packages which are needed    %%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{latexsym}		% to get LASY symbols
+\usepackage{epsfig}		% to insert PostScript figures
+\usepackage{rotating}		% for sideways tables/figures
+\usepackage{eufrak}
+\usepackage[]{algorithm2e}
+\usepackage{biblatex} %Imports biblatex package
+\addbibresource{refs.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            TABLE SETTINGS              %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{booktabs, makecell, tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+
+\makeatletter
+\newcommand*{\compress}{\@minipagetrue}
+\makeatother
+\usepackage{stfloats}
+\usepackage{caption}
+\usepackage{multirow}
+
+\usepackage{amsmath}
+
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{arydshln}
+\usepackage{blindtext}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{float}
+\parskip=0pt
+\setlist{nolistsep}
+\usepackage{tabularx}
+\usepackage[hidelinks]
+% \usepackage{ragged2e}
+
+
+
+\usepackage{rotating}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%       all the preamble material:       %%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{BotScope: A deep learning model for bot detection in Twitter}
+
+\author{Aniruddha}{Mishra}
+
+%\otherdegrees{B.A., North Dakota State University, 1994 \\
+%	      M.S., University of Reno, 1997}
+
+\degree{\Large {$\mathfrak {Master\; of\; Technology}$}}		%  #1 {long descr.}
+	{M.Tech., Computer Science and Engineering Information Security}		%  #2 {short descr.}
+
+\dept{Department of}			%  #1 {designation}
+	{Computer Engineering}		%  #2 {name}
+
+\advisor{}{Dr. Anu Mary Chacko}			%  #1 {title}
+
+%\reader{Dr. V.K. Govindan}		%  2nd person to sign thesis
+%\readerThree{Ms.~Thora Nea}		%  3rd person to sign thesis
+% \readerFour{Mr.~Alfred Remington}	%  4rd person to sign thesis
+
+	
+\acknowledgements{	\OnePageChapter	% *MUST* BE ONLY ONE PAGE!
+I'd want to express my gratitude to my guide, Dr. Anu Mary Chacko, for her constant advice and assistance. Her methodical approach to solving challenges aided me in finishing the project. My interactions with my guide over various project-related issues have educated me a great deal. Last but not least, I'd like to express my gratitude to my parents and friends for their moral support during the endeavour. \\
+\begin{raggedright}
+\vspace*{10mm}
+\hspace*{100mm}
+\textbf{Aniruddha  Mishra}
+\end{raggedright}
+}
+
+\abstract{  \OnePageChapter	% one page only ??
+Social media has become an integral component of many people's daily lives. It affects everyone's day-to-day lives in some way. Bots are expanding in popularity on social media platforms at a rapid pace, thanks to ever-increasing technological breakthroughs. Deep learning and machine learning allow computers to process large amounts of data and utilise that data to teach themselves new skills. It's a 'do and learn' method for achieving Artificial Intelligence. Machine learning and deep learning allow computers to learn and respond without being explicitly programmed. Out-of-vocabulary (OOV) difficulties are common in deep learning models that incorporate word embeddings. \emph{BotScope} is a proposed deep learning model that detects bots with a 99\% accuracy by using both character-level and word embeddings to handle OOV. Tweets, information, and user traits are used as inputs. The impact of various combinations of these inputs on the performance of a model is also demonstrated.
+}
+
+\ToCisShort	% a 1-page Table of Contents ??
+
+\LoFisShort	% a 1-page List of Figures ??
+% \emptyLoF	% no List of Figures at all ??
+
+\LoTisShort	% a 1-page List of Tables ??
+% \emptyLoT	% no List of Tables at all ??
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%       BEGIN DOCUMENT...         %%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%  Weird footnotes??
+%%%%  default=\arabic; \roman, \Roman, \alph, \Alph, \fnsymbol
+%	\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+%	\setcounter{footnote}{0}
+
+\begin{document}
+
+\input ch1.tex
+\input ch2.tex
+\input ch3.tex
+\input ch4.tex
+\input ch5.tex
+\input ch6.tex
+
+
+%% all chapters can be input like this....%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%  Bibliography %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \bibliographystyle{plain}	% or "siam", or "alpha", or "abbrv"
+% 				% see other styles in
+% 				% /usr/local/TeX/texmf/bibtex/bst
+
+
+\bibliographystyle{unsrt}
+\printbibliography		% bib database in "refs.bib"
+\nocite{*}		% list all refs in database, cited or not.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%  Appendices %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\appendix	% don't forget this line if you have appendices!
+%\input appA.tex
+%% all appendices included in this manner%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%   THE END   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

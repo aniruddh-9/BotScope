@@ -1,0 +1,289 @@
+\chapter{\label{sec_exp}Experiments and results}
+Although many known strategies use a large number of features, recent research suggests that a small number of features can achieve similar high performance. The following user features are used in classification:
+\begin{itemize}
+    \item Statuses Count
+    \item Followers Count
+    \item Friends Count
+    \item Favorites Count
+    \item Listed Count
+    \item Verified
+\end{itemize}
+\vspace{7pt}
+For classification, the following features are used as tweet metadata.:
+\begin{itemize}
+\item Number of mentions
+\item Retweet Count
+\item Reply Count
+\item Favorite Count
+\item Number of Hashtags
+\item Number of URLs
+\end{itemize}
+\par
+To obtain the final dataset, inner-join on users and their tweets is performed, which is then split into an 80:20 ratio for training and testing.
+The following model parameters were used to run all of the models in both analyses:
+\begin{itemize}
+    \item Number of epochs :5
+    \item Batch size : 256
+    \item Optimizer : Adam
+    \item Loss : Binary Cross-Entropy
+\end{itemize}
+\section{Analysis of classifier}\label{classifierAnalysis}
+The analysis is carried out with only tweets as input. The accuracy of the Long Short Term Memory (LSTM) network and GloVe embeddings was 87\%.
+When compared to LSTM, BiLSTM provides an accuracy of 88\% while causing less loss.
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.3\linewidth}p{0.15\linewidth}p{0.1\linewidth}p{0.2\linewidth}}
+\\
+\hline
+Model &  Accuracy &  Loss & Duration per epoch (seconds)\\
+\hline
+GloVe+LSTM & 87.95 & 0.28 & 53 \\
+GloVe+BiLSTM & \textbf{88.32}  & \textbf{0.26} & 101\\
+\hline
+\end{tabular}
+\caption{Comparison of LSTM and BiLSTM with GloVe}
+\label{LSTMBiLSTM}
+\end{table}
+\par
+Table \ref{LSTMBiLSTM} shows that, despite the fact that BiLSTM takes almost twice as long as LSTM, it gives higher accuracy, less loss, and more context. Sima\cite{lstmbilstm}'s work also backs up the findings. As a result, BiLSTM is a better classifier.
+\par
+BiLSTM stacking has been utilized to increase accuracy in a number of studies. Table \ref{stacking} shows the results of stacking up to three BiLSTM layers.
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.9\linewidth]{figures/Stacking.png}
+    \caption{Training duration of model}
+    \label{stackingfigure}
+\end{figure}
+
+A single BiLSTM is a better alternative because there is no substantial improvement in accuracy but the time increases exponentially when we stack several BiLSTMs (see figure \ref{stackingfigure}). As a result, a single BiLSTM layer is chosen as the classifier.
+
+\begin{table}[h]
+\begin{tabular}{p{0.3\linewidth}p{0.15\linewidth}p{0.1\linewidth}p{0.3\linewidth}}
+\\
+\hline
+Model &  Accuracy &  Loss & Duration per epoch (seconds)\\
+\hline
+Single & 88.32 & 0.26 & \textbf{101}\\
+Double & 89.92 & \textbf{0.23} & 207\\
+Triple & \textbf{89.99} & 0.23 & 310\\
+\hline
+\end{tabular}
+\caption{Stacking of multiple BiLSTMs with GloVe embedding}
+\label{stacking}
+\end{table}
+
+\section{Analysis of Embeddings}\label{embedAnalysis}
+\par Different embeddings and their combinations are analyzed here. The models are also evaluated in terms of different input combinations and the analysis is done w.r.t to the input. Each model can have one or more of the following inputs:
+\begin{itemize}
+    \item Tweet only
+    \item Tweet and its metadata
+    \item Tweet, metadata and user attributes
+\end{itemize}
+\par
+Because the classifier is identical for all models, the rest of this section will refer to the models by their embeddings. For the sake of clarity, \textit{BotScope} will be referred to as GloVe+CNN from now on.
+\subsection{Tweet Only}
+\par The base model, which consisted of GloVe embeddings and a single BiLSTM layer resulted in an accuracy of 88.32\%.
+\par This model suffers from OOV since it employs GloVe, which is a word embedding. Because CharCNN works at the character level, it's impossible to collect context information. Combining GloVe with CNN could help to maximize the benefits of both embeddings. The model that combined GloVe and CNN with a single BiLSTM layer resulted in an accuracy of 89.44\%, which is higher than that of the base model.
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.25\linewidth}p{0.2\linewidth}p{0.2\linewidth}}
+\\
+\hline
+Model & Training     Accuracy(\%) & Validation Accuracy(\%) 
+\\
+\hline
+GloVe & 88.32  & 82.51\\
+% CNN & 81.13   &  82.93\\
+GloVe+CNN & 89.44   &  82.52\\
+BERT  & \textbf{93.08}  &   87.96\\
+BERT+CNN & 92.99  &  \textbf{88.12}\\
+\hline
+\end{tabular}
+\caption{Training and Validation accuracy on tweet only}
+\label{tweettable}
+\end{table}
+\par
+Because each word in Word2Vec and GloVe has a fixed representation regardless of context, BERT has an advantage over standard word embedding models like Word2Vec and GloVe. BERT creates dynamic and contextually informed word representations.
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.9\linewidth]{figures/TweetOnly.png}
+    \caption{Accuracy comparison of different embeddings with only tweets}
+    \label{tweetOnly}
+\end{figure}
+\par
+An accuracy of 93.08\% is reached using BERT embeddings.
+Several studies have found that combining BERT with CNN improves performance\cite{bertcnnproof}.
+We acquire a 92.99\% accuracy with a validation accuracy of 88.12\% when we combine BERT and CNN with BiLSMT, which is higher than BERT-BiLSTM and more generic due to better validation accuracy. Refer figure \ref{tweetOnly} for comparison.
+\subsection{Tweet and its metadata}\label{tweetMetaSection}
+Tweet metadata provides information about a specific tweet, which can be useful in classification. As a result, integrating these features into the models should improve their performance. Table \ref{tweet+metatable} shows the performance analysis of models with various embeddings using a single BiLSTM layer.
+\begin{table}[h]
+\centering
+\begin{tabular}{p{0.25\linewidth}p{0.25\linewidth}p{0.25\linewidth}}
+\\
+\hline
+Model & Training     Accuracy(\%) & Validation Accuracy(\%) 
+\\
+\hline
+GloVe  & 90.30  & 86.80\\
+GloVe+CNN & 93.63    & \textbf{90.57}\\
+BERT & \textbf{94.88}   & 90.06\\
+BERT+CNN & 94.80  & 90.56\\
+\hline
+\end{tabular}
+\caption{Training and Validation accuracy on tweet and its metadata}
+\label{tweet+metatable}
+\end{table}
+
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.9\linewidth]{figures/TweetMeta.png}
+    \caption{Accuracy comparison of different embeddings with tweets and its metadata}
+    \label{tweetMetaFig}
+\end{figure}
+When tweet and metadata are provided, models with BERT embeddings outperform other models, as shown in figure \ref{tweetMetaFig}.
+
+\subsection{Tweet, metadata and user attributes}
+
+Account attributes reveal a lot about a user's behavior, interactions, etc. This information could also be used for classification. The addition of user attributes should improve a model's performance even further.
+\begin{table}[hbt]
+\centering
+\begin{tabular}{p{0.25\linewidth}p{0.25\linewidth}p{0.25\linewidth}}
+\\
+\hline
+Model & Training     Accuracy(\%) & Validation Accuracy(\%) 
+\\
+\hline
+GloVe 
+ & 90.19 
+ & 93.48\\
+GloVe+CNN
+ & \textbf{98.78}  
+ & \textbf{98.79}\\
+BERT
+ & 95.20  
+ & 95.05\\
+BERT+CNN
+ & 95.14  
+ & 95.17\\\hline
+\end{tabular}
+\caption{Training and Validation accuracy on tweet,metadata and user features}
+\label{tweet+metat+usertable}
+\end{table}
+
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.8\linewidth]{figures/TweetMetaUser.png}
+    \caption{Accuracy comparison of different embeddings with tweets,metadata and user features}
+    \label{tweetMetaUserFig}
+\end{figure}
+
+GloVe+CNN performs better than other models, as seen in Figure \ref{tweetMetaUserFig}. When considering only tweets or tweets with metadata, BERT+CNN performs well, but when considering tweets, metadata, and user attributes, GloVe+CNN outperforms the others, followed by BERT+CNN.
+
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.8\linewidth]{figures/allCompSS2.png}
+    \caption{Comparison of all models with different inputs}
+    \label{allSS2fig}
+\end{figure}
+The accuracy of the models has increased as compared to the models in  \ref{tweetMetaSection}. When all tweets, metadata, and user traits are taken into account, model performance is the best regardless of embeddings, as seen in figure \ref{allSS2fig}.
+\par
+To make sure there is no overfitting, a 5-fold cross validation was performed. \textit{BotScope} (GloVe+CNN) reported an average accuracy of 98.8\%, which is consistent with the results stated in table \ref{tweet+metat+usertable}.
+
+
+\section{Analysis with other bot dataset}
+\subsection{Traditional Spambot 1}
+Traditional spambots 1 shows a similar trend to social spambot 2 classification in section \ref{embedAnalysis}.
+ \begin{table*}[h]
+\centering
+  \begin{tabular}{l|l|l|l|l|l|l}
+    \hline
+    \multirow{3}{*}{\textbf{Model}} & \multicolumn{2}{|c|}{\textbf{Tweets}} & \multicolumn{2}{|c|}{\textbf{Tweets \& metadata}} & \multicolumn{2}{p{0.2\linewidth}}{\textbf{Tweets, metadata \& user }}\\
+    % \hline
+    % \textbf{Inactive Modes} & \textbf{Description}\\
+    \cline{2-7}
+    & Training  & Validation
+       & Training & Validation
+          & Training & Validation\\
+    %\hhline{~--}
+    \hline
+GloVe 
+ & 94.14 & 89.59 
+ & 94.74 & 92.28
+ & 92.74 & 95.07\\
+\textbf{GloVe+CNN}
+ & 96.23 & 91.32
+ & 97.77 & \textbf{96.22}
+ & 99.65 & \textbf{98.35}\\
+BERT+CNN
+ & 97.52 & \textbf{93.24}
+ & 97.44 & 92.90
+ & 98.65 & 98.10\\
+\hline
+\end{tabular}
+\caption{Training and Validation accuracy on different features for traditional spambots 1}
+\label{tweet+metat+usertableTS1}
+\end{table*}
+\par
+BERT+CNN is more efficient when classifying based on solely tweets, as seen in table \ref{tweet+metat+usertableTS1}. GloVe+CNN, on the other hand, performs substantially better when metadata and user attributes are included. 
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.8\linewidth]{figures/allCompTS1.png}
+    \caption{Comparison of all models with different inputs for traditional spambots 1}
+    \label{allTS1fig}
+\end{figure}
+Every model's performance improves when additional attributes are added, as shown in figure \ref{allTS1fig}.
+
+\subsection{Social Spambot 3}
+
+GloVe's training accuracy while using tweets, metadata, and users is lower than when using just tweets and metadata. The validation accuracy, on the other hand, is higher (see table \ref{tweet+metat+usertableSS3}), culminating in a more generalized model. GloVe+CNN outperforms all the other models, regardless of the input.
+
+\begin{table*}[h]
+\centering
+  \begin{tabular}{l|l|l|l|l|l|l}
+    \hline
+    \multirow{3}{*}{\textbf{Model}} & \multicolumn{2}{|c|}{\textbf{Tweets}} & \multicolumn{2}{|c|}{\textbf{Tweets \& metadata}} & \multicolumn{2}{p{0.2\linewidth}}{\textbf{Tweets, metadata \& user }}\\
+    % \hline
+    % \textbf{Inactive Modes} & \textbf{Description}\\
+    \cline{2-7}
+    & Training  & Validation
+       & Training & Validation
+          & Training & Validation\\
+    %\hhline{~--}
+    \hline
+GloVe 
+ & 98.84 & 97.88 
+ & 99.08 & 98.71
+ & 97.66 & 97.83\\
+\textbf{GloVe+CNN}
+ & 98.90 & \textbf{98.09}
+ & 99.41 & \textbf{98.85}
+ & 99.35 & \textbf{99.16}\\
+BERT+CNN
+ & 99.28 & 97.98
+ & 99.46 & 98.42
+ & 98.59 & 98.89\\
+\hline
+\end{tabular}
+\caption{Training and Validation accuracy on different features for social spambots 3 }
+\label{tweet+metat+usertableSS3}
+\end{table*}
+
+\begin{figure}[H]
+    \center
+    \includegraphics[width=0.8\linewidth]{figures/allCompSS3.png}
+    \caption{Comparison of all models with different inputs for social spambots 3}
+    \label{allSS3fig}
+\end{figure}
+\par
+A similar trend may be seen in the classification of social spambot 3. The performance of models improves when metadata is included in the case of tweets only, and when user attributes are included in the case of tweets and metadata (see figure\ref{allSS3fig}). 
+
+
+\newpage
+\section{Inference}
+\begin{itemize}
+    \item When both the tweet and its metadata are taken into account, all models outperform models that only analyze the tweet.
+    \item When tweet, metadata, and user attributes are incorporated, all models outperform models that considered only tweets and metadata.
+    \item When classifying based on tweets only, GloVe+BiLSTM comes close to matching the other models but falls short when it comes to tweets, metadata, and tweets, metadata, and user attributes.
+    \item When it comes to tweets and tweets with metadata, BERT+CNN+BiLSTM comes close to outperforming GloVe+CNN+BiLSTM, however, when user attributes are also taken into account,  GloVe+CNN+BiLSTM outperforms BERT+CNN+BiLSTM.
+    \item Overall, with three different types of bots and all three combinations of inputs, GloVe+CNN+BiLSTM outperforms the others.
+\end{itemize}

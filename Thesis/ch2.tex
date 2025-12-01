@@ -1,0 +1,83 @@
+\chapter{Literature Survey}\label{chap2}
+\section{Literature Review}
+Most studies in this area focus on spam content. Bots that spread spam content are called spambots. However, bots can do more than spam. A very good and refined survey on social bots and detection is already done. Different attack techniques and detection methods along with their shortcomings have been greatly detailed for us \cite{Taxonomy}. Social bot detection approaches consist of graph-based approach, machine-learning-based approach, and \emph{emerging} approach. Graph-based approaches are based on the random walk approach. The machine-learning-based approach consists of supervised, unsupervised, and semi-supervised learning. The emerging approach can be a hybrid of graph-based and machine learning-based approaches, graph mining, Natural Language Processing (NLP), etc. \par
+
+Supervised learning shows high accuracy results and it can be further enhanced by using sentiment features \cite{EmpStudy}. M. Heidari \cite{EmpStudy} showed the effect of including sentiment features for classification using Artificial Neural Network, Random Forest, Logistic Regression, and SVM. The polarity of each tweet is taken into consideration. Artificial Neural Network (ANN) and Random Forest proved to be powerful classifiers in this case. \par  
+H. Ping and S. Qin\cite{DeBD} used a deep learning model (DeBD). Joint content feature extraction and temporal feature extraction is done Joint Content Feature extraction is done using Convolutional Neural Network (CNN) to find content and relationship among tweets of a user. Temporal Feature extraction is carried out using LSTM to obtain features for retweets, URLs, hashtags, and mentions in the tweets.\par
+Cresci \cite{DNAModel} proposed an unsupervised DNA-based approach. A user's behavior is encoded in a sequence with the intent to obtain the behavior of the user similar to a human's DNA explaining its behavior. Humans with similar traits have some common DNA sequences. \emph{Tweet-type} sequencing and \emph{tweet-content} sequencing is discussed. As the number of accounts(taken into consideration) increases, Longest Common Sub-sequence (LCS) decreases for genuine accounts, but increases for bots. A linear-time algorithm that is based on a generalized suffix tree is used to find LCS.\par M. Heidari \cite{BERT} uses Bidirectional Encoder Representations from Transformers (BERT) to assign a polarity score to the tweets. BERT offers a popular attention model to classify tweets as positive, negative, or neutral. Sentiment features are then extracted for each tweet and fed to a classifier along with other features. Feed-Forward Neural Network proved to be better than Random Forest, Logistic Regression and SVM.\par
+
+S.Kumar \cite{BotLangBERT} pointed out the data imbalance in Cresci dataset \cite{CresciDataset}. Data imbalance present in the Cresci database is removed using NLP to achieve better accuracy. A Bidirectional-LSTM is used to mimic bot language and generate new samples. An Ensemble architecture of Text-CNN and LSTM with an attention mechanism is used for classification. C. Zhang and B. Wu \cite{FeatureFusion} showed that multiple feature models offer better accuracy than single feature models. It proposed the idea to extract emotional, topic, and time features of tweets and carry out \emph{feature fusion}. Feature fusion of all three features is termed as complex and fusion of each two features is carried out. The accuracy of Random Forest, Linear Regression, and Adaboost is considerably increased using one of the fusions.\par
+Since content-based detection demands large tweet data. S. Mohammad \cite{SinglePost} proposed a model to detect bots using a single post. A CNN model and a combined model (CNN+ANN) are discussed. In the combined model, CNN works on posts while ANN works on the Profile features. The output of CNN and ANN is later merged for classification. The CNN-based model performed just about as well as the combined model. Since the combined model requires a selection of profiles and its feature extraction CNN-based model is preferred.\par
+
+Unsupervised models overcome the shortcomings of supervised models. Bots can change their behavior to evade detection in a supervised model. A. Minnich \cite{BotWalk} proposed BotWalk, an adaptive real-time unsupervised exploratory method for discovering unique bot behavior. It uses Twitter's restricted APIs for the purpose. Utilization of domain knowledge to intelligently partition the feature space, leading to up to a 30\% increase in precision. A. Dorri \cite{SocialBotHunter} proposed SocialBotHunter. The paper addresses the slow convergence of techniques and the inability to detect bots that mimic legitimate users. SocialBotHunter combines structural information of social graph and behavioral information of the user by using Pairwise Markov Random Field and belief propagation.
+\par
+Models using word embeddings suffer from Out-of-vocabulary errors. While training a set of words is defined as to be the vocabulary of the model. On encountering a new word unknown to its vocabulary, based on the model implementations it either passes it a default value or throws an exception. Character-level embeddings or modern embeddings like FastText, BERT, etc. can handle it.
+\par
+Xiang Zhang \cite{charCNN} proposed Character-level Convolutional Neural Network (CNN) and showed that it could reach state-of-the-art or competitive results. BERT which stands for Bidirectional Encoder Representations from Transformer\cite{BERTPaper} can be fine-tuned by adding a layer and can be used for a wide range of applications. BERT is designed to pre-train deep bidirectional representations from
+the unlabeled text. It considers both left and right contexts jointly in all layers.
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.25\linewidth}p{0.25\linewidth}p{0.3\linewidth}p{0.1\linewidth}}
+\\
+\hline
+Paper & Mode of learning & Models & Accuracy\\
+\hline
+M. Heidari\cite{EmpStudy} & Supervised & Artificial Neural Network & 91\%\\
+DeBD\cite{DeBD} & Supervised & CNN-LSTM & 99\%\\
+DNA-Modelling\cite{DNAModel} & Unsupervised & Longest Common Sub-sequence & 97\%\\
+M. Heidari\cite{BERT} & Supervised & BERT \& FFNN & 95\%\\
+S. Kumar\cite{BotLangBERT} & Supervised & BERT \& CNN-LSTM & 97\%\\
+Feature Fusion\cite{FeatureFusion} & Supervised & LDA, Random Forest & 90\% \\
+SocialBotHunter\cite{SocialBotHunter} & Unsupervised & Anomaly Detection \& Markov Random Field & 99.95\% \\
+S. Mohammad\cite{SinglePost} & Supervised & CNN-ANN & 99.43\% \\
+BotWalk\cite{BotWalk} & Unsupervised & Anomaly Detection & 90\%\\
+\hline
+\end{tabular}
+\caption{Summarization of Literature survey}
+\end{table}
+\par
+\section{Embeddings}
+Textual data is incomprehensible to deep learning models. For input to the model, the data must be transformed into numerical form. The process of embedding is the conversion of a higher-dimensional vector into a lower-dimensional vector that is semantically equivalent.
+Embeddings can be constructed at two levels
+    \begin{itemize}
+        \item Word embeddings
+        \item Character embeddings
+    \end{itemize}
+\subsection{Word Embeddings}
+Word embeddings convert each word into a numeric vector with a real value. Tokenizing every word in a sequence or sentence and then projecting them to a vector space accomplishes this. The following are some examples of known word embeddings:
+\begin{itemize}
+    \item \textbf{TD-IDF}:\par
+            Term Frequency-Inverse Document Frequency is used to identify the statistical relevance of a word in a context. Term Frequency (TF) and Inverse Document Frequency (IDF) are two metrics used to calculate it (IDF). Words that appear frequently are given higher weight by TF. However, there are some terms that appear infrequently but are important. Such words are given weight by the IDF.
+    \item \textbf{Word2Vec}:
+            \par
+           The cosine similarity metric is used by Word2Vec to find similarities between words. If the cosine angle is one, the words are identical or comparable. If the cosine angle is 90 degrees, it signifies that the terms are wholly dissimilar or have no contextual relationship. Comparable vector representations are given to similar words.
+    \item \textbf{GloVe}:
+            \par
+            Stanford created the Global Vector for Word Representation to address Word2Vec's restriction of capturing global context. Global analyses the full corpus of data and creates a big matrix that captures co-occurrences of related phrases across the board.
+\end{itemize}
+\vspace{\baselineskip}
+All the traditional word embeddings can work pretty well within the corpus used. For unseen data or words particularly it fails to give a proper vector representation. This issue is called Out-Of-Vocabulary (OOV). Modern techniques and Character-level embeddings can handle this well.
+\subsection{Character Embeddings}
+All words in English are produced using one of the 26 alphabets (52 is both upper case and lower case are considered). With character embeddings, any word may be handled, including undetected misspellings. It does a better job with uncommon words than Word2Vec. It improves model performance while reducing model complexity.
+\subsection{BERT}
+BERT stands for Bidirectional Encoder Representations from Transformers and is based on Transformers, a deep learning model in which each output detail is linked to each entry detail and the weightings between them are dynamically calculated based on their connection. Attention is the term used in NLP to describe this process.
+ \begin{figure}[h]
+\centering
+\includegraphics[scale=0.9]{figures/BERT1.png}
+\caption{BERT input representation}
+\label{BERT1}
+\end{figure}
+\par
+BERT uses two special tokens [CLS] and [SEP]. [CLS] is used for classification tasks, and [SEP] is used to separate sentences in BERT. Figure \ref{BERT1} \cite{BERTPaper} shows input representations of BERT. In addition to token embeddings, BERT uses positional and segment embeddings for each token. Positional embeddings keep track of the order in which tokens are displayed. Segment embeddings are useful when the model input consists of sentence pairs. The ultimate embedding used by model architecture is the sum of token embedding, positional embedding, and segment embedding.
+
+\par
+
+The resulting embeddings are passed into the deep bidirectional layers to obtain the output. The BERT's output is a hidden state vector with a pre-defined hidden size that corresponds to each token in the input sequence. The BERT's hidden states' final layer is then employed for various NLP tasks. In contrast to GloVe's static embeddings, BERT provides what we can call dynamic embeddings with context.
+
+\par
+
+Any term that does not appear in the dictionary is eagerly broken down into sub-words. For example, if \textit{work}, \textit{**ing}, and \textit{**ed} are present in the vocabulary, but the words \textit{working} and \textit{worked} are OOV, they will be broken down into \textit{work} + \textit{**ing} and \textit{work} + \textit{**ed}, respectively. (** is used to denote sub-words.)
+\section{Discussion}
+Supervised learning receives a lot of attention because of its excellent accuracy. Due to the unbalanced dataset, a supervised model can suffer from overfitting, which was handled by S.Kumar \cite{BotLangBERT}. Supervised models necessitate large, accurate datasets, which are challenging to get by. Supervised learning is a suitable choice because it makes use of prior knowledge and has a high level of accuracy. Unsupervised learning, on the other hand, can aid in the detection of patterns that humans are unable to identify. There is no need for prior information, and the odds of human error are reduced. The spectral classes, on the other hand, do not always correspond to the features on the ground. Deep Learning models \cite{BERT}\cite{bilstm}\cite{BotLangBERT}\cite{DeBD} have been successful in obtaining high accuracy. Botometer v4 \cite{botometer:journals/corr/abs-2201-01608} have incorporated Ensembles of Specialized Classifiers (ESC) and has different classifiers for each bot type. When working with unknown data, models that incorporate word embeddings are prone to Out-of-vocabulary mistakes and are expected to perform poorly. Character embeddings, on the other hand, are unaffected by OOV. Modern embeddings, such as BERT, can also handle OOV well.
+\par
+After studying the literature, it is suggested that an analysis of different embeddings be carried out in order to find a solution for OOV. Chapter \ref{chap3} defines the problem statement.

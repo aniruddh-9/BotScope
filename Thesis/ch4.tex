@@ -1,0 +1,114 @@
+\chapter{ Proposed Methodology}\label{chap4}
+\section{Model Overview}
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/Ov1.png}
+\caption{Model overview}
+\label{ov1}
+\end{figure}
+The tweet, its metadata, and the user's attributes are used as input to the model. The model generates a score between 0 (most likely authentic) and 1(most likely a bot).
+\par
+The dataset used in the project is obtained from Cresci \cite{Paradigm}. The dataset consists of different types of bots. Each bot had been used for a specific purpose.  The dataset contains user attributes, tweets, and tweet metadata. The description of all different bots is shown in table \ref{table:dataset}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.25\linewidth}p{0.35\linewidth}p{0.1\linewidth}p{0.1\linewidth}}
+\\
+\hline
+Group & Description & Accounts & Tweets\\
+\hline
+genuine accounts & verified accounts that are human-operated & 3474 & 8,377,522\\
+social spambots 1 & Retweeters of an Italian political candidate & 991 & 1,610,176\\
+social spambots 2 & Spammers of paid apps for mobile devices & 3,457 & 428,542\\
+social spambots 3 & Spammers of products on sale at Amazon.com & 464 & 1,418,626\\
+traditional spambots 1 & Training set of spammers used in earlier classifiers & 1,000 & 145,094\\
+traditional spambots 2 & Spammers of scam URLs & 100 & 74,957\\
+traditional spambots 3 & Automated accounts spamming job offers & 433 & 5,794,931\\
+traditional spambots 4 & Another group of automated accounts spamming job offers & 1,128 & 133,311\\
+fake followers & Accounts that inflate followers of another account & 3,351 & 196,027\\
+
+\hline
+\end{tabular}
+\caption{Description of the dataset}
+\label{table:dataset}
+\end{table}
+\\
+\newpage
+\section{Model design}
+The tweet input is initially preprocessed to improve model performance. The preprocessed tweets are then passed on to the embedding layer, which creates embeddings. The tweet metadata and user attributes, as well as the tweet embedding, are given to the classifier for classification. Figure \ref{modedesign} shows the model design.
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/Overview.png}
+\caption{Model design}
+\label{modedesign}
+\end{figure}
+
+\subsection{Preprocessing}\label{preproc}
+Preprocessing is the first and most important step in any Natural Language Processing (NLP) task. The following suggested technique is adapted for preprocessing\cite{DBLP:journals/corr/abs-1802-04289}:
+ \begin{itemize}
+     \item All occurrences of numbers, URLs, hashtags, reserved words, and user mentions are dropped.
+
+     \item All occurrences of emojis are replaced by the word \textit{emoji}.
+
+     \item Stop-words and punctuation marks are removed for better performance of NLP tasks.
+
+     \item All tokens are converted to lower case.
+
+     \item Empty tweets and empty user\_id rows are dropped
+ \end{itemize}
+
+\subsection{Embedding layer}
+Zhang\cite{charCNN} introduced CharCNN. Character embeddings can be obtained using a Convolutional Neural Network (CNN). OOV is well handled by character embeddings. The network's architecture is depicted in figure \ref{CNN}.
+ \begin{figure}[H]
+\centering
+\includegraphics[scale=0.85]{figures/CNN.png}
+\caption{Architecture of CharCNN used in embedding layer}
+\label{CNN}
+\end{figure}
+\par
+Three convolutional layers are followed by pooling layers in the CNN network. Several techniques to deal with the OOV problem have been offered. One of many character-level CNN models is this one. The method employs a convolutional network with \textit{tanh} activation and a thick layer with \textit{sigmoid} activation. This network has a fixed vocabulary and can handle any unseen word because it works on a character level.
+\par
+A word embedding is used in addition to character-level embeddings because character-level embeddings do not capture contextual information.
+Here, a pre-trained set of Global Vectors for Word Representation (GloVE) meant for Twitter data\cite{glove} is used. The GloVe is an unsupervised learning algorithm for obtaining vector representations for words. The pre-trained GloVE model for Twitter is trained with 2B tweets consisting of over 1.2M vocabulary. The dimension of each GloVe embedding is 200. The output of CharCNN and GloVe embedding are combined and sent to the classifier for classification.
+\subsection{Classifier}
+Neural networks have performed well in classification using tweet content\cite{bilstm}\cite{BERT}\cite{DeBD}. Various state-of-the-art techniques in Natural Language Processing (NLP) using a textual content focus on the average tweeting pattern\cite{DBLP:journals/corr/abs-1802-04289}.
+\par
+To overcome the limitations of traditional NLP techniques, Long Short Term Memory (LSTM), Bi-directional Long Short Term Memory (BiLSTM)\cite{bilstm} and other variants of Recurrent Neural Networks (RNN) are used. RNN and their variants are known to be effective for NLP tasks, given their ability to learn relationships in sequential data\cite{DBLP:journals/corr/Goldberg15c}.
+\par
+Bi-directional LSTM (BiLSTM) are powerful in NLP tasks. BiLSTMs can be thought of as two LSTMs that work in both directions. This provides us complete context, as it processes based on both future and past (i.e left and right context). Along with GloVe as word embeddings, a BiLSTM layer is used. BiLSTM has an edge over LSTM as it gives both left and right context.
+ BiLSTM outperformed LSTM and stacking multiple BiLSTMs did not result in a substantial improvement (see to chapter \ref{classifierAnalysis} for more information). As a result, just one BiLSTM layer is chosen. The final model architecture is shown in figure \ref{Botscope}
+ \begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/GloveCNNMeta.png}
+\caption{BotScope: Model architecture}
+\label{Botscope}
+\end{figure}
+\section{Additional models used for analysis}
+GloVe, CNN, and BERT are used as embeddings for analysis with BiLSTM as the classifier. GloVe and BERT are word-level embeddings and CNN provides character-level embeddings. In addition to \textit{BotScope} the following models are used:
+\subsection{Base Model: GloVe+BiLSTM}
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/GloveBiLSTMMeta.png}
+\caption{Architecture GloVe-BiLSTM model}
+\label{gloveBiLSTM}
+\end{figure}
+\subsection{BERT+BiLSTM}
+The embeddings used in GloVe+CNN can be assumed to a static ones. As the embeddings of all the words of the training dataset as passed in a matrix to the network. The network uses this matrix to get the embedding of any word.
+So when unseen words or misspellings which aren’t embedded are encountered, it degrades the model's performance. BERT provides dynamic embeddings.
+\newpage
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/BERTBiLSTM.png}
+\caption{BERT+BiLSTM architecture}
+\label{BERTBISLTM}
+\end{figure}
+
+\subsection{BERT+CNN+BiLSTM}
+A combination of both word and character embeddings. Dynamic word embedding is used here in contrast to static ones used in BotScope\ref{botscopeModel}.
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.9]{figures/BERTCNN.png}
+\caption{BERT+CNN+BiLSTM Model architecture}
+\label{BERTCNNBISLTM}
+\end{figure}
+The following chapter discusses the experiments conducted and the results obtained.
